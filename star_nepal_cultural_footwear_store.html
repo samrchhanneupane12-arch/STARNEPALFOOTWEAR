@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ne" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAR Nepal (स्टार नेपाल) | नेपाली कला र संस्कृति झल्काउने जुत्ता</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Mukta (for Nepali) & Plus Jakarta Sans (for English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Mukta"', 'sans-serif'],
+                        nepali: ['"Mukta"', 'sans-serif'],
+                    },
+                    colors: {
+                        nepali: {
+                            maroon: '#7C1D26',
+                            darkMaroon: '#581219',
+                            gold: '#D99B26',
+                            lightGold: '#F6E7C1',
+                            cream: '#FAF6F0',
+                            forest: '#1E463A',
+                            terracotta: '#C85A32',
+                            charcoal: '#1F1D1B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF6F0;
+            color: #1F1D1B;
+        }
+        /* Subtle Dhaka weave inspired geometric pattern */
+        .dhaka-pattern {
+            background-color: #7C1D26;
+            background-image: 
+                linear-gradient(45deg, rgba(217, 155, 38, 0.14) 25%, transparent 25%), 
+                linear-gradient(-45deg, rgba(217, 155, 38, 0.14) 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, rgba(217, 155, 38, 0.14) 75%), 
+                linear-gradient(-45deg, transparent 75%, rgba(217, 155, 38, 0.14) 75%);
+            background-size: 24px 24px;
+            background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+        }
+        .dhaka-border {
+            height: 6px;
+            background: repeating-linear-gradient(
+                90deg,
+                #7C1D26 0px,
+                #7C1D26 12px,
+                #D99B26 12px,
+                #D99B26 24px,
+                #1E463A 24px,
+                #1E463A 36px
+            );
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(124, 29, 38, 0.12), 0 10px 10px -5px rgba(124, 29, 38, 0.06);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5B8A5;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7C1D26;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-nepali-maroon selection:text-white">
+
+    <!-- Top Cultural Strip -->
+    <div class="dhaka-border w-full"></div>
+    <div class="bg-nepali-charcoal text-nepali-lightGold text-xs sm:text-sm py-2 px-4 text-center font-nepali">
+        नेपाली माटो, स्वदेशी कच्चा पदार्थ (ढाका र अल्लो) र हरेक चाडपर्वको उत्सव | <span class="font-semibold text-white">नेपालभर फ्री होम डेलिभरी (Free Delivery Across Nepal)</span>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-40 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-nepali-maroon flex items-center justify-center shadow-md group-hover:bg-nepali-darkMaroon transition">
+                        <!-- Custom Star + Mountain Emblem SVG -->
+                        <svg class="w-7 h-7 text-nepali-gold" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 4L24.2 13.8L34.8 14.8L26.8 21.8L29.2 32.2L20 26.6L10.8 32.2L13.2 21.8L5.2 14.8L15.8 13.8L20 4Z" fill="currentColor"/>
+                            <path d="M12 24L17 17L20 21L23 16L28 24H12Z" fill="#7C1D26"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-2xl font-extrabold tracking-tight text-nepali-maroon">STAR</span>
+                            <span class="text-xs font-bold uppercase tracking-widest bg-nepali-gold/20 text-nepali-maroon px-2 py-0.5 rounded-full">Nepal</span>
+                        </div>
+                        <p class="text-xs text-stone-600 font-nepali -mt-0.5">स्टार नेपाल • मौलिक पाइला</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-stone-700">
+                    <a href="#home" class="hover:text-nepali-maroon transition">गृहपृष्ठ (Home)</a>
+                    <a href="#collections" class="hover:text-nepali-maroon transition">कलेक्सन (Collections)</a>
+                    <a href="#story" class="hover:text-nepali-maroon transition">हाम्रो कथा (Our Story)</a>
+                    <a href="#domain-guide" class="hover:text-nepali-maroon transition">.com.np डोमेन गाइड</a>
+                </nav>
+
+                <!-- Right Actions: Upload Photo + Cart -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openUploadModal()" class="flex items-center gap-2 bg-nepali-forest hover:bg-emerald-900 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition active:scale-95">
+                        <svg class="w-4 h-4 text-nepali-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <span>नयाँ जुत्ता थप्नुहोस्</span>
+                    </button>
+
+                    <button onclick="toggleCart()" class="relative p-2.5 rounded-xl bg-white border border-stone-200 hover:border-nepali-maroon text-stone-800 transition shadow-sm" aria-label="Shopping Cart">
+                        <svg class="w-6 h-6 text-nepali-maroon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-nepali-maroon text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden py-12 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Text -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-nepali-maroon/10 border border-nepali-maroon/20 text-nepali-maroon px-4 py-1.5 rounded-full text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-nepali-maroon animate-pulse"></span>
+                        १००% नेपाली कच्चा पदार्थ र हस्तकला (Made in Nepal)
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-nepali-charcoal leading-tight">
+                        हरेक पाइलामा <span class="text-nepali-maroon">नेपाली संस्कृति</span> र <span class="text-nepali-forest">मौलिक पहिचान</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl font-nepali">
+                        पाल्पाली ढाका, हिमाली अल्लो (Allo) र नेपाली कटनबाट निर्मित <strong>STAR Nepal</strong> का आधुनिक स्निकर्सहरू। दशैँ, तिहार, छठ, इद, होली र हिमाली पर्वहरूको उत्सवलाई अब आफ्नो पाइलामा सजाउनुहोस्।
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#collections" class="bg-nepali-maroon hover:bg-nepali-darkMaroon text-white font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-nepali-maroon/25 transition transform hover:-translate-y-0.5">
+                            जुत्ताहरू हेर्नुहोस् (Explore Collection)
+                        </a>
+                        <button onclick="openUploadModal()" class="bg-white hover:bg-stone-100 text-nepali-charcoal border border-stone-300 font-semibold px-6 py-3.5 rounded-xl transition flex items-center gap-2">
+                            <svg class="w-5 h-5 text-nepali-maroon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            आफ्नो जुत्ताको फोटो राख्नुहोस्
+                        </button>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-200/80 max-w-lg">
+                        <div>
+                            <p class="text-2xl font-extrabold text-nepali-maroon">७+ पर्व</p>
+                            <p class="text-xs text-stone-500">सांस्कृतिक थिमहरू</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-nepali-forest">१००%</p>
+                            <p class="text-xs text-stone-500">स्वदेशी ढाका र अल्लो</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-extrabold text-nepali-gold">स्थानीय सीप</p>
+                            <p class="text-xs text-stone-500">नेपाली कालिगढद्वारा निर्मित</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Showcase Card (Limited Edition Ekata Highlight) -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-stone-200/80">
+                        <div class="absolute -top-3.5 right-6 bg-nepali-gold text-nepali-charcoal text-xs font-extrabold px-4 py-1.5 rounded-full shadow">
+                            LIMITED EDITION • N° 001/100
+                        </div>
+                        <div class="rounded-2xl bg-gradient-to-br from-[#F7EFE2] to-[#EADBC4] p-6 flex items-center justify-center relative overflow-hidden">
+                            <!-- Custom Illustrated Hero Sneaker SVG -->
+                            <svg class="w-full max-w-xs h-auto drop-shadow-xl" viewBox="0 0 360 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Outsole -->
+                                <path d="M25 162C25 154 32 148 40 148H322C332 148 338 156 336 166L333 175C331 181 325 185 318 185H42C32 185 25 177 25 167V162Z" fill="#EFE6D5" stroke="#D1C2A8" stroke-width="2"/>
+                                <path d="M27 173H334" stroke="#D99B26" stroke-width="3" stroke-linecap="round"/>
+                                <!-- Main Maroon Dhaka Body -->
+                                <path d="M35 148C35 125 52 108 85 102L145 88L185 52C192 46 202 48 206 56L222 86C245 92 285 95 318 112C332 119 336 134 333 148H35Z" fill="#7C1D26"/>
+                                <!-- Gold Dhaka Geometric Accents -->
+                                <path d="M42 148C44 128 60 115 88 110L110 148H42Z" fill="#D99B26" fill-opacity="0.35"/>
+                                <path d="M250 96L285 148H332C334 134 328 120 315 113C295 103 272 99 250 96Z" fill="#D99B26" fill-opacity="0.35"/>
+                                <!-- Collar & Tongue -->
+                                <path d="M185 52L165 38C160 34 152 37 150 43L138 89L185 52Z" fill="#D99B26"/>
+                                <!-- Laces -->
+                                <rect x="132" y="76" width="22" height="5" rx="2.5" transform="rotate(-22 132 76)" fill="#FAF6F0"/>
+                                <rect x="116" y="88" width="22" height="5" rx="2.5" transform="rotate(-22 116 88)" fill="#FAF6F0"/>
+                                <rect x="100" y="100" width="22" height="5" rx="2.5" transform="rotate(-22 100 100)" fill="#FAF6F0"/>
+                                <!-- Center STAR Emblem -->
+                                <circle cx="195" cy="118" r="24" fill="#FAF6F0" stroke="#D99B26" stroke-width="2.5"/>
+                                <path d="M195 100L199.5 111.2L211.5 112.2L202.4 120.1L205.2 131.8L195 125.5L184.8 131.8L187.6 120.1L178.5 112.2L190.5 111.2L195 100Z" fill="#7C1D26"/>
+                            </svg>
+                        </div>
+                        <div class="mt-5 flex justify-between items-start">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-nepali-maroon">Limited Edition: Ekata (एकता)</span>
+                                <h3 class="text-xl font-bold text-nepali-charcoal mt-0.5">STAR Ekata Heritage Edition</h3>
+                                <p class="text-sm text-stone-500 mt-1">हातले बुनेको पाल्पाली ढाका र सुनौलो धागोको संयोजन।</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-lg font-extrabold text-nepali-maroon">रु. ५,९९९</span>
+                                <span class="block text-xs text-stone-400 line-through">रु. ७,५००</span>
+                            </div>
+                        </div>
+                        <button onclick="quickAddById('ekata-01')" class="mt-5 w-full bg-nepali-charcoal hover:bg-nepali-maroon text-white font-semibold py-3 rounded-xl transition flex items-center justify-center gap-2">
+                            <span>कार्टमा राख्नुहोस् (Add to Cart)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Festival Filter & Product Gallery Section -->
+    <section id="collections" class="py-14 bg-white border-y border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-nepali-maroon">STAR Nepal Festival Series</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-nepali-charcoal mt-1">चाडपर्व र संस्कृति विशेष जुत्ताहरू</h2>
+                    <p class="text-stone-600 mt-2 max-w-2xl">प्रत्येक जुत्ताले नेपालको कुनै न कुनै समुदाय र चाडपर्वको कथा बोकेको छ। तलको बटन थिचेर पर्व अनुसार छान्नुहोस्:</p>
+                </div>
+                <button onclick="openUploadModal()" class="self-start md:self-auto text-sm font-bold text-nepali-maroon hover:text-nepali-darkMaroon underline underline-offset-4 flex items-center gap-1.5">
+                    <span>+ आफ्नै जुत्ताको फोटो अपलोड गर्नुहोस्</span>
+                </button>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="filter-container" class="flex flex-wrap gap-2.5 mb-10">
+                <button onclick="filterShoes('All')" data-filter="All" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold bg-nepali-maroon text-white shadow-sm transition">
+                    सबै (All)
+                </button>
+                <button onclick="filterShoes('Dashain')" data-filter="Dashain" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">
+                    दशैँ (Dashain)
+                </button>
+                <button onclick="filterShoes('Tihar')" data-filter="Tihar" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">
+                    तिहार (Tihar)
+                </button>
+                <button onclick="filterShoes('Chhath')" data-filter="Chhath" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">
+                    छठ (Chhath)
+                </button>
+                <button onclick="filterShoes('Eid')" data-filter="Eid" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">
+                    इद (Eid)
+                </button>
+                <button onclick="filterShoes('Holi')" data-filter="Holi" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">
+                    होली (Holi)
+                </button>
+                <button onclick="filterShoes('Mani Rimdu')" data-filter="Mani Rimdu" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">
+                    मणि रिम्दु (Himalayan)
+                </button>
+                <button onclick="filterShoes('Limited Edition')" data-filter="Limited Edition" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">
+                    ★ Limited Edition
+                </button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7">
+                <!-- Cards dynamically rendered via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story & Materials Section -->
+    <section id="story" class="py-16 bg-[#FAF6F0]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-nepali-forest">Our Craftsmanship • स्वदेशी कच्चा पदार्थ</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-nepali-charcoal mt-2">नेपालकै माटो र सीपबाट निर्मित</h2>
+                <p class="text-stone-600 mt-3">STAR Nepal ले स्थानीय बुनकर र परम्परागत जुत्ता कालिगढहरूसँग मिलेर दिगो र आरामदायी जुत्ता तयार पार्छ।</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-7 rounded-2xl border border-stone-200/80 shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-nepali-maroon/10 text-nepali-maroon flex items-center justify-center font-bold text-xl mb-4">१</div>
+                    <h3 class="text-xl font-bold text-nepali-charcoal">पाल्पाली र तेह्रथुमे ढाका</h3>
+                    <p class="text-sm text-stone-600 mt-2 leading-relaxed">नेपाली बुनकरहरूले तानमा बुनेका रंगीन ढाका कपडाहरू प्रयोग गरी जुत्तामा मौलिक बुट्टा दिइन्छ।</p>
+                </div>
+
+                <div class="bg-white p-7 rounded-2xl border border-stone-200/80 shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-nepali-forest/10 text-nepali-forest flex items-center justify-center font-bold text-xl mb-4">२</div>
+                    <h3 class="text-xl font-bold text-nepali-charcoal">हिमाली अल्लो र हेम्प</h3>
+                    <p class="text-sm text-stone-600 mt-2 leading-relaxed">बाजुरा र सङ्खुवासभाका जङ्गलमा पाइने प्राकृतिक अल्लो (Himalayan Nettle) र हेम्पबाट बनेको बलियो कपडा।</p>
+                </div>
+
+                <div class="bg-white p-7 rounded-2xl border border-stone-200/80 shadow-sm">
+                    <div class="w-12 h-12 rounded-xl bg-nepali-gold/20 text-amber-900 flex items-center justify-center font-bold text-xl mb-4">३</div>
+                    <h3 class="text-xl font-bold text-nepali-charcoal">स्थानीय कालिगढको हात</h3>
+                    <p class="text-sm text-stone-600 mt-2 leading-relaxed">काठमाडौँ र ललितपुरका अनुभवी नेपाली कालिगढहरूको सूक्ष्म मिहिनेत र बलियो रबर सोलको प्रयोग।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free .com.np Domain & Online Hosting Guide Section -->
+    <section id="domain-guide" class="py-16 dhaka-pattern text-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-nepali-charcoal/95 backdrop-blur-md rounded-3xl p-8 sm:p-10 border border-nepali-gold/40 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-700 pb-6">
+                    <div>
+                        <span class="inline-block bg-nepali-gold text-nepali-charcoal text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">१००% निःशुल्क (Free Domain Guide)</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 text-white">आफ्नै <span class="text-nepali-gold">starnepal.com.np</span> डोमेन र वेबसाइट अनलाइन गर्ने तरिका</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                    <div class="bg-stone-800/80 p-5 rounded-2xl border border-stone-700">
+                        <span class="text-nepali-gold font-extrabold text-sm">चरण १ (Step 1)</span>
+                        <h3 class="text-lg font-bold mt-1">फ्री .com.np डोमेन दर्ता</h3>
+                        <p class="text-sm text-stone-300 mt-2 leading-relaxed">
+                            नेपालमा <strong>register.com.np</strong> (Mercantile) मार्फत नेपाली नागरिकता (तपाईँको वा अभिभावकको) र निवेदन पत्र बुझाएर <strong>starnepal.com.np</strong> डोमेन सधैँका लागि निःशुल्क लिन सकिन्छ।
+                        </p>
+                    </div>
+
+                    <div class="bg-stone-800/80 p-5 rounded-2xl border border-stone-700">
+                        <span class="text-nepali-gold font-extrabold text-sm">चरण २ (Step 2)</span>
+                        <h3 class="text-lg font-bold mt-1">निःशुल्क होस्टिङ (Hosting)</h3>
+                        <p class="text-sm text-stone-300 mt-2 leading-relaxed">
+                            यो वेबसाइटको फाइल (<code>index.html</code>) लाई <strong>GitHub Pages, Netlify</strong> वा <strong>Vercel</strong> मा निःशुल्क अपलोड (Host) गर्न सकिन्छ। एक रुपैयाँ पनि होस्टिङ खर्च लाग्दैन।
+                        </p>
+                    </div>
+
+                    <div class="bg-stone-800/80 p-5 rounded-2xl border border-stone-700">
+                        <span class="text-nepali-gold font-extrabold text-sm">चरण ३ (Step 3)</span>
+                        <h3 class="text-lg font-bold mt-1">डोमेन जोड्नुहोस् (DNS)</h3>
+                        <p class="text-sm text-stone-300 mt-2 leading-relaxed">
+                            Netlify/GitHub को Nameserver लाई <code>register.com.np</code> को खातामा राखेपछि २४ घण्टाभित्र तपाईँको वेबसाइट विश्वभरबाट खुल्नेछ!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-nepali-charcoal text-stone-300 border-t border-stone-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <div class="flex items-center justify-center md:justify-start gap-2">
+                    <span class="text-2xl font-extrabold text-white">STAR</span>
+                    <span class="text-xs font-bold bg-nepali-gold text-nepali-charcoal px-2 py-0.5 rounded-full">NEPAL</span>
+                </div>
+                <p class="text-sm text-stone-400 mt-2">नेपालको मौलिक कला, संस्कृति र स्वदेशी कच्चा पदार्थबाट निर्मित जुत्ता ब्रान्ड।</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-sm">
+                <a href="#home" class="hover:text-nepali-gold transition">गृहपृष्ठ</a>
+                <a href="#collections" class="hover:text-nepali-gold transition">कलेक्सन</a>
+                <button onclick="openUploadModal()" class="hover:text-nepali-gold transition">नयाँ जुत्ता थप्नुहोस्</button>
+                <a href="#domain-guide" class="hover:text-nepali-gold transition">.com.np डोमेन</a>
+            </div>
+            <p class="text-xs text-stone-500">© २०२६ STAR Nepal (स्टार नेपाल). सर्वाधिकार सुरक्षित।</p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL 1: UPLOAD / ADD NEW SHOE (Admin / Owner Feature)
+    ====================================================================== -->
+    <div id="upload-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative my-8">
+            <button onclick="closeUploadModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600 font-bold">✕</button>
+            
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-nepali-forest bg-nepali-forest/10 px-3 py-1 rounded-full">Owner Studio</span>
+                <h3 class="text-2xl font-extrabold text-nepali-charcoal mt-2">नयाँ जुत्ताको फोटो राख्नुहोस्</h3>
+                <p class="text-sm text-stone-500 mt-1">तपाईँले बनाउनुभएको जुत्ताको फोटो छानेर तुरुन्तै वेबसाइटमा राख्नुहोस्।</p>
+            </div>
+
+            <form id="add-shoe-form" onsubmit="handleAddShoe(event)" class="space-y-4">
+                <!-- Image Dropzone / File Picker -->
+                <div>
+                    <label class="block text-sm font-bold text-stone-700 mb-1.5">जुत्ताको फोटो छान्नुहोस् (Upload Photo) *</label>
+                    <div id="dropzone" onclick="document.getElementById('shoe-image-input').click()" class="border-2 border-dashed border-stone-300 hover:border-nepali-maroon rounded-2xl p-5 text-center cursor-pointer bg-stone-50 transition relative overflow-hidden">
+                        <input type="file" id="shoe-image-input" accept="image/*" class="hidden" onchange="previewUploadedImage(event)" required>
+                        <div id="upload-placeholder" class="space-y-1.5">
+                            <svg class="w-10 h-10 mx-auto text-nepali-maroon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <p class="text-sm font-semibold text-stone-700">फोटो छान्न यहाँ थिच्नुहोस् (Click to browse)</p>
+                            <p class="text-xs text-stone-400">JPG, PNG वा WEBP (तपाईँको जुत्ताको डिजाइन)</p>
+                        </div>
+                        <img id="image-preview" src="" alt="Preview" class="hidden max-h-44 mx-auto rounded-xl object-contain">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-1">जुत्ताको नाम (Shoe Name) *</label>
+                        <input type="text" id="shoe-name" placeholder="उदा. STAR Dashain Special" required class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-nepali-maroon focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-1">पर्व / श्रेणी (Festival) *</label>
+                        <select id="shoe-festival" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-nepali-maroon focus:outline-none text-sm bg-white">
+                            <option value="Dashain">दशैँ (Dashain)</option>
+                            <option value="Tihar">तिहार (Tihar)</option>
+                            <option value="Chhath">छठ (Chhath)</option>
+                            <option value="Eid">इद (Eid)</option>
+                            <option value="Holi">होली (Holi)</option>
+                            <option value="Mani Rimdu">मणि रिम्दु (Mani Rimdu)</option>
+                            <option value="Limited Edition">Limited Edition</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-1">मूल्य रु. मा (Price in NPR) *</label>
+                        <input type="number" id="shoe-price" placeholder="3999" min="500" required class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-nepali-maroon focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-stone-700 mb-1">कच्चा पदार्थ (Material)</label>
+                        <input type="text" id="shoe-material" placeholder="उदा. ढाका र अल्लो (Dhaka & Allo)" value="नेपाली ढाका र कटन" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-nepali-maroon focus:outline-none text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-stone-700 mb-1">सांस्कृतिक कथा (Story / Description) *</label>
+                    <textarea id="shoe-story" rows="2" placeholder="यस जुत्ताले कुन पर्व वा संस्कृतिको झल्को दिन्छ लेख्नुहोस्..." required class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:border-nepali-maroon focus:outline-none text-sm"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-nepali-maroon hover:bg-nepali-darkMaroon text-white font-bold py-3.5 rounded-xl shadow-lg transition">
+                    वेबसाइटमा प्रकाशित गर्नुहोस् (Publish Shoe)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         SLIDE-OUT CART DRAWER
+    ====================================================================== -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Cart Header -->
+        <div class="p-6 border-b border-stone-200 flex items-center justify-between bg-[#FAF6F0]">
+            <div>
+                <h3 class="text-xl font-extrabold text-nepali-charcoal">तपाईँको झोला (Shopping Cart)</h3>
+                <p class="text-xs text-stone-500">STAR Nepal Official Store</p>
+            </div>
+            <button onclick="toggleCart()" class="w-9 h-9 rounded-full bg-white border border-stone-200 hover:bg-stone-100 flex items-center justify-center font-bold text-stone-700">✕</button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Dynamically populated -->
+        </div>
+
+        <!-- Cart Footer / Checkout -->
+        <div class="p-6 border-t border-stone-200 bg-[#FAF6F0] space-y-4">
+            <div class="flex justify-between items-center text-base font-bold">
+                <span class="text-stone-600">जम्मा रकम (Total):</span>
+                <span id="cart-total" class="text-2xl font-extrabold text-nepali-maroon">रु. ०</span>
+            </div>
+            <button onclick="openCheckoutModal()" id="checkout-btn" disabled class="w-full bg-nepali-maroon disabled:bg-stone-300 hover:bg-nepali-darkMaroon text-white font-bold py-3.5 rounded-xl shadow-md transition">
+                अर्डर पूरा गर्नुहोस् (Proceed to Checkout)
+            </button>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         CHECKOUT MODAL (eSewa, Khalti, COD)
+    ====================================================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative my-8">
+            <button onclick="closeCheckoutModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center font-bold">✕</button>
+            
+            <h3 class="text-2xl font-extrabold text-nepali-charcoal">अर्डर विवरण (Checkout)</h3>
+            <p class="text-sm text-stone-500 mt-1">नेपालभर डेलिभरीको लागि आफ्नो विवरण भर्नुहोस्।</p>
+
+            <form onsubmit="completeOrder(event)" class="space-y-4 mt-5">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-stone-600 mb-1">पूरा नाम (Full Name) *</label>
+                    <input type="text" required placeholder="तपाईँको नाम" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-nepali-maroon focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-600 mb-1">मोबाइल नम्बर *</label>
+                        <input type="tel" required placeholder="98XXXXXXXX" class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-nepali-maroon focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-600 mb-1">सहर / ठेगाना *</label>
+                        <input type="text" required placeholder="काठमाडौँ / पोखरा..." class="w-full px-4 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-nepali-maroon focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-stone-600 mb-2">भुक्तानी माध्यम छान्नुहोस् (Payment Method)</label>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="eSewa" checked class="peer hidden">
+                            <div class="border-2 border-stone-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 rounded-xl p-3 text-center transition">
+                                <span class="block font-extrabold text-emerald-700 text-sm">eSewa</span>
+                                <span class="text-[10px] text-stone-500">इसेवा</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Khalti" class="peer hidden">
+                            <div class="border-2 border-stone-200 peer-checked:border-purple-700 peer-checked:bg-purple-50 rounded-xl p-3 text-center transition">
+                                <span class="block font-extrabold text-purple-800 text-sm">Khalti</span>
+                                <span class="text-[10px] text-stone-500">खल्ती</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Cash on Delivery" class="peer hidden">
+                            <div class="border-2 border-stone-200 peer-checked:border-nepali-maroon peer-checked:bg-red-50 rounded-xl p-3 text-center transition">
+                                <span class="block font-extrabold text-nepali-maroon text-sm">COD</span>
+                                <span class="text-[10px] text-stone-500">हातमा परेपछि</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-stone-50 p-3.5 rounded-xl flex justify-between items-center border border-stone-200">
+                    <span class="text-sm font-semibold text-stone-600">तिर्नुपर्ने जम्मा रकम:</span>
+                    <span id="checkout-summary-total" class="text-lg font-extrabold text-nepali-maroon">रु. ०</span>
+                </div>
+
+                <button type="submit" class="w-full bg-nepali-forest hover:bg-emerald-900 text-white font-bold py-3.5 rounded-xl shadow-lg transition">
+                    अर्डर पक्का गर्नुहोस् (Confirm Order)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Message Box (No alert() used!) -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-nepali-charcoal text-white px-6 py-3.5 rounded-2xl shadow-2xl border border-nepali-gold/50 flex items-center gap-3 text-sm font-semibold">
+        <span class="w-2.5 h-2.5 rounded-full bg-nepali-gold"></span>
+        <span id="toast-message">सन्देश</span>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Helper to generate custom themed sneaker SVG artwork for default products
+        function getSneakerSVG(primaryColor, secondaryColor, accentColor, motifType) {
+            let motifSVG = '';
+            if (motifType === 'dashain') {
+                // Mountain + Star + Jamara leaf motif
+                motifSVG = `
+                    <circle cx="185" cy="112" r="22" fill="#FAF6F0" stroke="${accentColor}" stroke-width="2.5"/>
+                    <path d="M185 96L189 106L200 107L191.5 114L194 125L185 119L176 125L178.5 114L170 107L181 106L185 96Z" fill="${primaryColor}"/>
+                    <path d="M215 128C225 115 240 112 252 122" stroke="${accentColor}" stroke-width="3" stroke-linecap="round"/>
+                `;
+            } else if (motifType === 'tihar') {
+                // Marigold & Diya glow
+                motifSVG = `
+                    <circle cx="185" cy="112" r="21" fill="${accentColor}" fill-opacity="0.25"/>
+                    <path d="M185 95L189.5 106L201 107L192 114.5L195 126L185 119.5L175 126L178 114.5L169 107L180.5 106L185 95Z" fill="#FAF6F0"/>
+                    <circle cx="235" cy="122" r="7" fill="${accentColor}"/>
+                    <circle cx="252" cy="126" r="6" fill="${accentColor}"/>
+                `;
+            } else if (motifType === 'chhath') {
+                // Rising Sun & River waves
+                motifSVG = `
+                    <path d="M162 122A23 23 0 0 1 208 122" fill="${accentColor}"/>
+                    <path d="M185 94L188.5 103L198 104L190.5 110L193 119L185 114L177 119L179.5 110L172 104L181.5 103L185 94Z" fill="#FAF6F0"/>
+                    <path d="M145 130Q165 124 185 130T225 130" stroke="#38BDF8" stroke-width="3" fill="none"/>
+                `;
+            } else if (motifType === 'eid') {
+                // Crescent Moon & Star
+                motifSVG = `
+                    <path d="M182 95C171 97 164 107 166 118C168 128 178 134 189 131C181 130 175 123 175 114C175 105 178 99 182 95Z" fill="${accentColor}"/>
+                    <path d="M194 102L197 109L205 110L199 115L201 122L194 118L187 122L189 115L183 110L191 109L194 102Z" fill="${accentColor}"/>
+                `;
+            } else if (motifType === 'holi') {
+                // Colorful splashes + Star
+                motifSVG = `
+                    <circle cx="165" cy="115" r="14" fill="#EC4899" fill-opacity="0.6"/>
+                    <circle cx="205" cy="118" r="15" fill="#06B6D4" fill-opacity="0.6"/>
+                    <circle cx="185" cy="105" r="13" fill="#EAB308" fill-opacity="0.7"/>
+                    <path d="M185 96L189 106L200 107L191.5 114L194 125L185 119L176 125L178.5 114L170 107L181 106L185 96Z" fill="#1F1D1B"/>
+                `;
+            } else if (motifType === 'manirimdu') {
+                // Himalayan Mandala Wheel
+                motifSVG = `
+                    <circle cx="185" cy="113" r="22" stroke="#FAF6F0" stroke-width="2" stroke-dasharray="4 3"/>
+                    <circle cx="185" cy="113" r="14" stroke="${accentColor}" stroke-width="2"/>
+                    <path d="M185 101L188 109L196 110L190 115L192 123L185 118L178 123L180 115L174 110L182 109L185 101Z" fill="#FAF6F0"/>
+                `;
+            } else {
+                // Ekata Limited Edition
+                motifSVG = `
+                    <circle cx="185" cy="113" r="23" fill="#FAF6F0" stroke="${accentColor}" stroke-width="3"/>
+                    <path d="M185 96L189.5 107L201 108L192 115.5L195 127L185 120.5L175 127L178 115.5L169 108L180.5 107L185 96Z" fill="${primaryColor}"/>
+                `;
+            }
+
+            return `
+                <svg class="w-full h-44 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-105" viewBox="0 0 340 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Rubber Sole -->
+                    <path d="M22 152C22 145 28 140 36 140H304C313 140 318 147 316 156L314 164C312 170 306 174 299 174H38C29 174 22 166 22 157V152Z" fill="#F2ECE1" stroke="#D5C8B4" stroke-width="2"/>
+                    <path d="M24 162H314" stroke="${accentColor}" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Upper Shoe Body -->
+                    <path d="M32 140C32 118 48 102 80 96L138 82L176 48C183 42 192 44 196 52L211 80C233 86 270 89 301 105C314 112 317 126 314 140H32Z" fill="${primaryColor}"/>
+                    <!-- Toe & Heel Overlay -->
+                    <path d="M36 140C38 122 53 110 79 105L98 140H36Z" fill="${secondaryColor}"/>
+                    <path d="M242 89L272 140H314C316 127 310 114 298 107C280 97 260 92 242 89Z" fill="${secondaryColor}"/>
+                    <!-- Collar -->
+                    <path d="M176 48L157 35C152 31 145 34 143 40L132 83L176 48Z" fill="${accentColor}"/>
+                    <!-- Laces -->
+                    <rect x="125" y="72" width="20" height="4.5" rx="2.2" transform="rotate(-22 125 72)" fill="#FAF6F0"/>
+                    <rect x="110" y="83" width="20" height="4.5" rx="2.2" transform="rotate(-22 110 83)" fill="#FAF6F0"/>
+                    <rect x="95" y="94" width="20" height="4.5" rx="2.2" transform="rotate(-22 95 94)" fill="#FAF6F0"/>
+                    ${motifSVG}
+                </svg>
+            `;
+        }
+
+        // Initial Cultural Footwear Catalog
+        const defaultShoes = [
+            {
+                id: 'dashain-01',
+                name: 'STAR Dashain Jamara Edition',
+                festival: 'Dashain',
+                badge: 'दशैँ विशेष',
+                price: 3899,
+                material: 'हिमाली अल्लो र ढाका',
+                story: 'दशैँको जमरा, रातो टीका र पिङको सम्झना दिलाउने हरियो अल्लो र सुनौलो बुट्टा भएको स्निकर।',
+                image: null,
+                svg: getSneakerSVG('#1E463A', '#4A2C2A', '#D99B26', 'dashain')
+            },
+            {
+                id: 'tihar-01',
+                name: 'STAR Tihar Sayapatri Edition',
+                festival: 'Tihar',
+                badge: 'तिहार विशेष',
+                price: 3999,
+                material: 'नेपाली कटन र ढाका',
+                story: 'सयपत्री फूलको माला र झिलिमिली दियोको उज्यालो झल्काउने गाढा रातो र सुन्तला रङको संयोजन।',
+                image: null,
+                svg: getSneakerSVG('#8B1E24', '#C85A32', '#F59E0B', 'tihar')
+            },
+            {
+                id: 'chhath-01',
+                name: 'STAR Chhath Surya Edition',
+                festival: 'Chhath',
+                badge: 'छठ पर्व विशेष',
+                price: 3799,
+                material: 'मिथिला आर्ट र कटन',
+                story: 'उदाउँदो सूर्य र पवित्र नदीको छाललाई मिथिला कलाको स्पर्शमा उतारिएको विशेष डिजाइन।',
+                image: null,
+                svg: getSneakerSVG('#1D3557', '#E07A5F', '#F4A261', 'chhath')
+            },
+            {
+                id: 'eid-01',
+                name: 'STAR Eid Chand-Tara Edition',
+                festival: 'Eid',
+                badge: 'इद विशेष',
+                price: 3899,
+                material: 'प्रिमियम कटन र जरी',
+                story: 'इदको खुसी, सद्भाव र चन्द्र-ताराको चमकलाई सुनौलो कढाइमा सजाइएको आरामदायी जुत्ता।',
+                image: null,
+                svg: getSneakerSVG('#14532D', '#064E3B', '#EAB308', 'eid')
+            },
+            {
+                id: 'holi-01',
+                name: 'STAR Holi Rangotsav Edition',
+                festival: 'Holi',
+                badge: 'होली विशेष',
+                price: 3499,
+                material: 'नेपाली कच्चा कटन',
+                story: 'फागु पूर्णिमाको अबिर र खुसीका रङहरू छरिएको युवापुस्ता लक्षित आकर्षक स्निकर।',
+                image: null,
+                svg: getSneakerSVG('#E7DEC8', '#D6C7B2', '#EC4899', 'holi')
+            },
+            {
+                id: 'manirimdu-01',
+                name: 'STAR Mani Rimdu Himalayan',
+                festival: 'Mani Rimdu',
+                badge: 'हिमाली संस्कृति',
+                price: 4299,
+                material: 'हिमाली ऊन र कटन',
+                story: 'सोलुखुम्बु र हिमाली भेगको मणि रिम्दु पर्व र मण्डला कलाबाट प्रेरित न्यानो र बलियो जुत्ता।',
+                image: null,
+                svg: getSneakerSVG('#1E3A8A', '#172554', '#93C5FD', 'manirimdu')
+            },
+            {
+                id: 'ekata-01',
+                name: 'STAR Limited Edition: Ekata',
+                festival: 'Limited Edition',
+                badge: '★ LIMITED EDITION',
+                price: 5999,
+                material: 'हस्तनिर्मित पाल्पाली ढाका',
+                story: 'नेपालका सबै समुदायको एकता झल्काउने १०० जोर मात्र बनाइएको विशेष सङ्ग्रहणीय संस्करण।',
+                image: null,
+                svg: getSneakerSVG('#7C1D26', '#581219', '#D99B26', 'ekata')
+            }
+        ];
+
+        // State
+        let shoes = [...defaultShoes];
+        let currentFilter = 'All';
+        let cart = [];
+        let uploadedImageDataUrl = null;
+
+        // Render Product Cards
+        function renderShoes() {
+            const grid = document.getElementById('product-grid');
+            const filtered = currentFilter === 'All' 
+                ? shoes 
+                : shoes.filter(s => s.festival === currentFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-stone-50 rounded-2xl border border-dashed border-stone-300">
+                        <p class="text-stone-600 font-semibold">यस श्रेणीमा अहिले जुत्ता उपलब्ध छैन।</p>
+                        <button onclick="openUploadModal()" class="mt-3 text-sm font-bold text-nepali-maroon underline">+ नयाँ जुत्ता थप्नुहोस्</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(shoe => {
+                const visualContent = shoe.image 
+                    ? `<img src="${shoe.image}" alt="${shoe.name}" class="w-full h-44 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105">`
+                    : shoe.svg;
+
+                const isLimited = shoe.festival === 'Limited Edition';
+                const badgeClass = isLimited 
+                    ? 'bg-nepali-gold text-nepali-charcoal font-extrabold' 
+                    : 'bg-white/90 text-nepali-maroon font-bold';
+
+                return `
+                    <div class="group bg-[#FAF6F0] rounded-2xl border border-stone-200/90 overflow-hidden flex flex-col justify-between card-hover">
+                        <div>
+                            <!-- Visual Area -->
+                            <div class="relative bg-gradient-to-b from-stone-100 to-[#EFE7DA] p-4 flex items-center justify-center">
+                                <span class="absolute top-3 left-3 text-[11px] px-3 py-1 rounded-full shadow-xs ${badgeClass}">
+                                    ${shoe.badge}
+                                </span>
+                                ${visualContent}
+                            </div>
+
+                            <!-- Details -->
+                            <div class="p-5">
+                                <span class="text-xs font-semibold text-nepali-forest">${shoe.material}</span>
+                                <h3 class="text-lg font-extrabold text-nepali-charcoal mt-0.5 leading-snug">${shoe.name}</h3>
+                                <p class="text-xs text-stone-600 mt-2 line-clamp-2 leading-relaxed">${shoe.story}</p>
+                            </div>
+                        </div>
+
+                        <!-- Size & Action -->
+                        <div class="px-5 pb-5 pt-2 border-t border-stone-200/60 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs text-stone-400 block">मूल्य</span>
+                                    <span class="text-lg font-extrabold text-nepali-maroon">रु. ${shoe.price.toLocaleString()}</span>
+                                </div>
+                                <div>
+                                    <label class="text-[11px] text-stone-500 block mb-0.5">साइज (EU)</label>
+                                    <select id="size-${shoe.id}" class="text-xs font-bold bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-nepali-maroon">
+                                        <option value="39">EU 39</option>
+                                        <option value="40" selected>EU 40</option>
+                                        <option value="41">EU 41</option>
+                                        <option value="42">EU 42</option>
+                                        <option value="43">EU 43</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button onclick="addToCart('${shoe.id}')" class="w-full bg-nepali-charcoal hover:bg-nepali-maroon text-white text-sm font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2 active:scale-95">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                                </svg>
+                                <span>कार्टमा थप्नुहोस्</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Filter Handler
+        function filterShoes(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-stone-100', 'text-stone-700', 'bg-amber-100', 'text-amber-900');
+                    btn.classList.add('bg-nepali-maroon', 'text-white', 'shadow-sm');
+                } else {
+                    btn.classList.remove('bg-nepali-maroon', 'text-white', 'shadow-sm');
+                    if (btn.dataset.filter === 'Limited Edition') {
+                        btn.classList.add('bg-amber-100', 'text-amber-900');
+                    } else {
+                        btn.classList.add('bg-stone-100', 'text-stone-700');
+                    }
+                }
+            });
+            renderShoes();
+        }
+
+        // Upload Modal Controls
+        function openUploadModal() {
+            document.getElementById('upload-modal').classList.remove('hidden');
+        }
+        function closeUploadModal() {
+            document.getElementById('upload-modal').classList.add('hidden');
+        }
+
+        function previewUploadedImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedImageDataUrl = e.target.result;
+                const preview = document.getElementById('image-preview');
+                const placeholder = document.getElementById('upload-placeholder');
+                preview.src = uploadedImageDataUrl;
+                preview.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleAddShoe(event) {
+            event.preventDefault();
+            if (!uploadedImageDataUrl) {
+                showToast('कृपया पहिले जुत्ताको फोटो छान्नुहोस्!');
+                return;
+            }
+
+            const name = document.getElementById('shoe-name').value.trim();
+            const festival = document.getElementById('shoe-festival').value;
+            const price = parseInt(document.getElementById('shoe-price').value, 10);
+            const material = document.getElementById('shoe-material').value.trim() || 'नेपाली कच्चा पदार्थ';
+            const story = document.getElementById('shoe-story').value.trim();
+
+            const newShoe = {
+                id: 'custom-' + Date.now(),
+                name: name,
+                festival: festival,
+                badge: festival === 'Limited Edition' ? '★ LIMITED EDITION' : festival + ' विशेष',
+                price: price,
+                material: material,
+                story: story,
+                image: uploadedImageDataUrl,
+                svg: null
+            };
+
+            shoes.unshift(newShoe);
+            currentFilter = 'All';
+            filterShoes('All');
+
+            // Reset Form
+            document.getElementById('add-shoe-form').reset();
+            document.getElementById('image-preview').classList.add('hidden');
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+            uploadedImageDataUrl = null;
+            closeUploadModal();
+
+            showToast('बधाई छ! नयाँ जुत्ता वेबसाइटमा सफलतापूर्वक थपियो।');
+            document.getElementById('collections').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Cart Functions
+        function addToCart(shoeId) {
+            const shoe = shoes.find(s => s.id === shoeId);
+            if (!shoe) return;
+            const sizeSelect = document.getElementById(`size-${shoeId}`);
+            const size = sizeSelect ? sizeSelect.value : '40';
+
+            const existingItem = cart.find(item => item.id === shoeId && item.size === size);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...shoe, size, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`"${shoe.name}" (Size ${size}) कार्टमा थपियो!`);
+        }
+
+        function quickAddById(shoeId) {
+            const shoe = shoes.find(s => s.id === shoeId);
+            if (!shoe) return;
+            const existingItem = cart.find(item => item.id === shoeId && item.size === '41');
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...shoe, size: '41', qty: 1 });
+            }
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+            totalEl.textContent = `रु. ${totalAmount.toLocaleString()}`;
+            document.getElementById('checkout-summary-total').textContent = `रु. ${totalAmount.toLocaleString()}`;
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 text-stone-400">
+                        <svg class="w-14 h-14 mx-auto mb-3 text-stone-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <p class="font-semibold text-stone-500">तपाईँको झोला खाली छ।</p>
+                        <p class="text-xs mt-1">मनपरेको जुत्ता छानेर कार्टमा राख्नुहोस्।</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex items-center justify-between gap-3 bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
+                    <div class="flex-1">
+                        <h4 class="font-bold text-sm text-nepali-charcoal">${item.name}</h4>
+                        <p class="text-xs text-stone-500 mt-0.5">साइज: EU ${item.size} • परिमाण: ${item.qty}</p>
+                        <p class="text-sm font-extrabold text-nepali-maroon mt-1">रु. ${(item.price * item.qty).toLocaleString()}</p>
+                    </div>
+                    <button onclick="removeFromCart(${idx})" class="text-xs text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg font-semibold transition">हटाउनुहोस्</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(forceOpen = null) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (forceOpen === true || isClosed) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        // Checkout Modal
+        function openCheckoutModal() {
+            toggleCart(false);
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function completeOrder(event) {
+            event.preventDefault();
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            cart = [];
+            updateCartUI();
+            closeCheckoutModal();
+            showToast(`धन्यवाद! (${paymentMethod}) मार्फत तपाईँको अर्डर सफल भयो।`);
+        }
+
+        // Toast Notification
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Initialize Storefront
+        window.addEventListener('DOMContentLoaded', () => {
+            renderShoes();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
